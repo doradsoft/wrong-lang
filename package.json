@@ -1,0 +1,41 @@
+{
+  "name": "wrong-lang-mcp",
+  "displayName": "Wrong Language MCP",
+  "description": "MCP server that fixes text typed with the wrong keyboard layout (e.g. English intended but Hebrew layout was active)",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "wrongLangMcp",
+        "label": "Wrong Language Fixer"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/vscode": "^1.101.0",
+    "typescript": "^5.9.2"
+  },
+  "keywords": ["mcp", "keyboard", "layout", "hebrew", "transliteration"],
+  "author": "",
+  "repository": { "type": "git", "url": "https://github.com/your-username/wrong-lang.git" },
+  "type": "commonjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "convert-layout": "^0.11.1",
+    "zod": "^4.3.6"
+  }
+}
