@@ -1,16 +1,19 @@
 {
   "name": "wrong-lang-mcp",
   "displayName": "Wrong Language MCP",
+  "publisher": "DoradSoft",
+  "icon": "images/logo.png",
   "description": "MCP server that fixes text typed with the wrong keyboard layout (e.g. English intended but Hebrew layout was active)",
   "version": "0.1.0",
   "license": "MIT",
   "engines": {
     "vscode": "^1.101.0"
   },
-  "categories": [
-    "Other"
-  ],
+  "categories": ["Other"],
   "main": "./out/extension.js",
+  "bin": {
+    "wrong-lang": "./out/cli.js"
+  },
   "contributes": {
     "mcpServerDefinitionProviders": [
       {
@@ -22,20 +25,34 @@
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./"
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test:extension": "npm run compile && tsc -p tsconfig.extension-test.json && node out/test-extension/runTest.js",
+    "test:unit": "vitest run"
   },
   "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/mocha": "^10.0.0",
     "@types/node": "^22",
     "@types/vscode": "^1.101.0",
-    "typescript": "^5.9.2"
+    "@vscode/test-electron": "^2.4.0",
+    "mocha": "^10.0.0",
+    "typescript": "^5.9.2",
+    "vitest": "^2.1.9"
   },
   "keywords": ["mcp", "keyboard", "layout", "hebrew", "transliteration"],
   "author": "",
-  "repository": { "type": "git", "url": "https://github.com/your-username/wrong-lang.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doradsoft/wrong-lang"
+  },
   "type": "commonjs",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",
-    "convert-layout": "^0.11.1",
     "zod": "^4.3.6"
   }
 }

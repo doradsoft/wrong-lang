@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm: compile && tsc -p tsconfig.extension-test.json",
+      "type": "shell",
+      "command": "npm run compile && npx tsc -p tsconfig.extension-test.json",
+      "group": "build",
+      "presentation": { "reveal": "silent" }
+    }
+  ]
+}

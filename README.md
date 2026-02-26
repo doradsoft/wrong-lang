@@ -12,21 +12,47 @@ When the keyboard layout doesn’t match the language you’re typing in, you ge
   Converts text from one keyboard layout to another (e.g. Hebrew → English).  
   Parameters:
   - `text` – The text that was typed with the wrong layout.
-  - `fromLayout` – Layout that was active when typing: `he` (Hebrew, default), `ru` (Russian), `de` (German), `uk` (Ukrainian), `ar` (Arabic), `fa` (Persian).
+  - `fromLayout` – Layout that was active when typing (default `he`). Use `list_keyboard_layouts` for all codes.
 
 - **`list_keyboard_layouts`**  
   Returns the list of supported layout codes and names.
 
 ## Supported layouts
 
-- **Hebrew (he)** – SI-1452 / standard Hebrew keyboard
-- **Russian (ru)**
-- **German (de)**
-- **Ukrainian (uk)**
-- **Arabic (ar)**
-- **Persian (fa)**
+Layout logic lives in `src/layouts/` (one file per layout). Supported codes:
 
-Layout conversion is implemented via [convert-layout](https://www.npmjs.com/package/convert-layout).
+| Code | Language    | Code | Language    |
+|------|-------------|------|-------------|
+| he   | Hebrew      | ar   | Arabic      |
+| ru   | Russian     | fa   | Persian     |
+| uk   | Ukrainian   | sv   | Swedish     |
+| de   | German      | by   | Belarusian  |
+| fr   | French      | kk   | Kazakh      |
+| es   | Spanish     | gr   | Greek       |
+| it   | Italian     | cs   | Czech       |
+| tr   | Turkish     |      |             |
+
+Layout mapping logic and key tables are derived from [convert-layout](https://github.com/ai/convert-layout) by Andrey Sitnik (MIT).
+
+## CLI
+
+After `npm run compile`, you can fix text from the command line:
+
+```bash
+# Default layout is Hebrew (-l he)
+node out/cli.js --layout=ru "руддщ"   # -> hello
+echo "טז ףןג" | node out/cli.js -l he
+
+# List supported layout codes
+node out/cli.js --list
+```
+
+With `npm link` or when installed as a dependency, the `wrong-lang` binary is available:
+
+```bash
+wrong-lang --list
+wrong-lang -l he "text in Hebrew layout"
+```
 
 ## Installation
 
@@ -42,11 +68,23 @@ After the extension is active, the **Wrong Language Fixer** MCP server is regist
 ```bash
 npm install
 npm run compile
+npm run test        # compile + run tests
+npm run test:watch  # run tests in watch mode
+npm run lint        # Biome check
+npm run lint:fix    # Biome check and fix
+npm run format      # Biome format
 ```
 
-- Extension entry: `src/extension.ts`  
-- MCP server: `src/mcp-server/index.ts`  
-- Output: `out/extension.js`, `out/mcp-server/index.js`
+- **Extension:** `src/extension.ts`  
+- **MCP server:** `src/mcp-server/index.ts`  
+- **CLI:** `src/cli.ts` (binary: `wrong-lang` → `out/cli.js`)  
+- **Layouts (core):** `src/layouts/` — `convert.ts`, `fix.ts`, one file per layout  
+- **Tests:**  
+  - **Unit + integration:** `npm run test` or `npm run test:unit` (Vitest). `tests/integration/mcp-server.test.ts` runs the MCP server and calls tools via the SDK client.  
+  - **Extension:** `npm run test:extension` (Mocha in Extension Development Host via `@vscode/test-electron`). Asserts the extension activates and the MCP API is available. First run downloads VS Code into `.vscode-test/`.  
+- **Lint/format:** Biome (`biome.json`)  
+- **Launch:** `.vscode/launch.json` — "Run Extension", "Extension Tests" (with preLaunchTask to compile).  
+- Output: `out/`
 
 ## License
 
